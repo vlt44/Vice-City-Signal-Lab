@@ -1,4 +1,4 @@
-![Me in GTA6](./docs/gta6-me.png)
+![Me in GTA6](./docs/img-gta6-me.png)
 Welcome to Vice City, where the streets are hot and the signals never sleep. Armed with a Flipper Zero, an ESP32-S2, and a questionable amount of curiosity. I'm your go-to girl for unconventional jobs and complicated technology. Got a technical problem nobody else can figure out? You know who to call.
 
 An unofficial GTA VI-inspired project. ** For educational purposes only **
