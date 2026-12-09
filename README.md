@@ -126,10 +126,10 @@ Baud rate is the number of signal symbols transmitted per second. Conventional b
 ### Manifest
 | Property |	Purpose |
 | --- | --- |
-| appid	| Unique application identifier |
-| name	| Application display name |
-| apptype	| External Flipper application |
-| entry_point	| C function called when launched |
-| requires	| Application dependencies |
-| stack_size	| Allocates 2 KB of stack memory |
-| fap_category	| Application menu category |
+| `appid`	| Unique application identifier |
+| `name`	| Application display name |
+| `apptype`	| External Flipper application |
+| `entry_point`	| C function called when launched |
+| `requires`	| Application dependencies |
+| `stack_size`	| Allocates 2 KB of stack memory |
+| `fap_category`	| Application menu category |
