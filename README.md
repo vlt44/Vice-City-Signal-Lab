@@ -79,3 +79,23 @@ onboard diagnostic interface to support:
 - Response timeout detection
 - Runtime debug logging
 
+#### Independent Application Validation
+
+| ID | Test Case | Status |
+| --- | --- | --- |
+| TC-01 | Application Launch | Passed |
+| TC-02 | UART Initialization Display | Passed |
+| TC-03 | Initial State | Passed |
+| TC-04 | UART Transmission Request | Passed |
+| TC-05 | State Transition | Passed |
+| TC-06 | Response Timeout | Passed |
+| TC-07 | Repeated Transmission | Passed |
+| TC-08 | State Reset | Passed |
+| TC-09 | Application Exit | Passed |
+| TC-10 | Application Relaunch | Passed |
+
+**Result:** 10/10 tests passed.
+
+**Conclusion:** Independent application behavior, state management,
+input handling, timeout detection, and application lifecycle
+successfully validated.
