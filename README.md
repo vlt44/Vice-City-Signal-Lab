@@ -99,3 +99,8 @@ onboard diagnostic interface to support:
 **Conclusion:** Independent application behavior, state management,
 input handling, timeout detection, and application lifecycle
 successfully validated.
+
+
+
+https://github.com/user-attachments/assets/ee4fef65-a779-4472-9342-d90a9e2a304e
+
