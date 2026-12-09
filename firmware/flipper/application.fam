@@ -1,0 +1,9 @@
+App(
+    appid="signal_lab",
+    name="Vice City Signal Lab",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="signal_lab_app",
+    requires=["gui"],
+    stack_size=2 * 1024,
+    fap_category="GPIO",
+)
