@@ -1,8 +1,7 @@
-![Me in GTA6](./docs/img-gta6-me.png)
+![Me in GTA6](/assets/img-gta6-me.png)
 Welcome to Vice City, where the streets are hot and the signals never sleep. Armed with a Flipper Zero, an ESP32-S2, and a questionable amount of curiosity. I'm your go-to girl for unconventional jobs and complicated technology. Got a technical problem nobody else can figure out? You know who to call.
 
 An unofficial GTA VI-inspired project. ** For educational purposes only **
-
 
 ## Hardware & Development Environment
 
@@ -36,7 +35,7 @@ An unofficial GTA VI-inspired project. ** For educational purposes only **
 | ESP-IDF | TBD |
 | qFlipper | 1.3.3 |
 
-![Hardware](./docs/img-hardware.jpg)
+![Hardware](/assets/img-hardware.jpg)
 
 ### Manifest
 | Property |	Purpose |
@@ -100,7 +99,21 @@ onboard diagnostic interface to support:
 input handling, timeout detection, and application lifecycle
 successfully validated.
 
-
-
 https://github.com/user-attachments/assets/ee4fef65-a779-4472-9342-d90a9e2a304e
 
+#### Runtime Debug Log Validation
+
+| ID | Event | Log Level | Status |
+| --- | --- | --- | --- |
+| LOG-01 | UART Initialization | INFO | Passed |
+| LOG-02 | PING Transmission | INFO | Passed |
+| LOG-03 | Response Timeout | WARN | Passed |
+| LOG-04 | Diagnostics Reset | INFO | Passed |
+| LOG-05 | Application Closure | INFO | Passed |
+
+![Runtime Debug Log Validation](/assets/img-runtimeLogValidation.png)
+
+**Result:** 5/5 tests passed.
+
+**Conclusion:** Runtime observability, diagnostic event reporting,
+and application lifecycle logging successfully validated.
