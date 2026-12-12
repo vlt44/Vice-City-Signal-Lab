@@ -138,3 +138,147 @@ and application lifecycle logging successfully validated.
 **Conclusion:** ESP32-S2 development environment, target configuration,
 and firmware compilation successfully validated independently of
 physical hardware.
+
+### ESP32-S2 UART Driver
+
+**Purpose:** Establish a reliable, bidirectional serial communication
+interface between the Flipper Zero and ESP32-S2 using the ESP-IDF
+hardware abstraction layer.
+
+#### Communication Protocol
+
+| Parameter | Configuration |
+| --- | --- |
+| Protocol | UART |
+| Baud Rate | 115200 |
+| Data Bits | 8 |
+| Parity | None |
+| Stop Bits | 1 |
+| Flow Control | None |
+| Encoding | ASCII |
+| Message Delimiter | CRLF (`\r\n`) |
+| Request | `PING\r\n` |
+| Response | `PONG\r\n` |
+| Response Timeout | 3000 ms |
+| Logic Level | 3.3V |
+
+#### Hardware Pin Mapping
+
+| ESP32-S2 | Flipper Zero | Direction |
+| --- | --- | --- |
+| GPIO 43 (TX) | Pin 14 (RX) | ESP32 → Flipper |
+| GPIO 44 (RX) | Pin 13 (TX) | Flipper → ESP32 |
+| GND | GND | Common ground |
+
+**Hardware Considerations:**
+
+- TX and RX connections are crossed between devices.
+- Both devices must share a common ground.
+- Both devices use 3.3V logic levels.
+- Power off hardware before modifying GPIO connections.
+- The official Wi-Fi Developer Board provides integrated UART connections.
+
+#### Architecture
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+flowchart TD
+    A[Application] --> B[Diagnostics]
+    B <--> C[UART Manager]
+    C <--> D[ESP-IDF UART Driver]
+    D <--> E[Physical UART Interface]
+    E <--> F[Flipper Zero]
+```
+
+#### Module Responsibilities
+
+| Module | Responsibility |
+| --- | --- |
+| `main.c` | Application initialization and orchestration |
+| `uart_manager.h` | Public UART interface |
+| `uart_manager.c` | UART configuration, transmission, reception, and cleanup |
+| `diagnostics.h` | Public diagnostic interface |
+| `diagnostics.c` | Message parsing and diagnostic responses |
+| `sdkconfig.defaults` | Default firmware configuration |
+| `CMakeLists.txt` | Build configuration and component dependencies |
+
+#### Driver Configuration
+
+| Parameter | Configuration |
+| --- | --- |
+| UART Peripheral | `UART_NUM_1` |
+| TX GPIO | `43` |
+| RX GPIO | `44` |
+| RX Buffer | 1024 bytes |
+| Clock Source | `UART_SCLK_DEFAULT` |
+| Driver Dependency | `esp_driver_uart` |
+| Logging Interface | USB CDC |
+| Log Level | INFO |
+
+#### Public Interface
+
+| Function | Responsibility |
+| --- | --- |
+| `uart_manager_init()` | Configure and initialize UART |
+| `uart_manager_send()` | Transmit serial data |
+| `uart_manager_receive()` | Receive serial data with a configurable timeout |
+| `uart_manager_deinit()` | Release UART driver resources |
+
+#### Architecture Decisions
+
+- **Hardware Abstraction:** Utilize the native ESP-IDF UART driver
+  rather than implementing low-level peripheral communication.
+- **Modularity:** Separate transport management from diagnostic
+  message processing.
+- **Encapsulation:** Keep hardware-specific configurations private
+  to the UART manager.
+- **Reusability:** Design a protocol-independent communication layer
+  that supports future authentication workflows.
+- **Observability:** Separate runtime logging from UART protocol
+  traffic using USB CDC.
+- **Defensive Programming:** Propagate initialization errors and
+  provide explicit resource cleanup.
+- **Reproducibility:** Maintain a version-pinned SDK and
+  project-specific build configuration.
+
+#### Communication Sequence
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+sequenceDiagram
+    participant F as Flipper Zero
+    participant U as ESP32-S2 UART Manager
+    participant D as Diagnostics
+
+    F->>U: PING
+    U->>D: Process message
+    D->>U: PONG
+    U->>F: PONG
+    Note over F: LINK VERIFIED
+```
+
+#### Engineering Concepts
+
+| Concept | Implementation |
+| --- | --- |
+| Hardware Abstraction | ESP-IDF UART driver |
+| Encapsulation | Private peripheral configuration |
+| Interface Contracts | C header files |
+| Separation of Concerns | Transport and diagnostic layers |
+| Error Propagation | `esp_err_t` |
+| Defensive Programming | `ESP_RETURN_ON_ERROR` |
+| Resource Management | Driver installation and deletion |
+| Observability | `ESP_LOGI` |
+| GPIO Matrix | Peripheral-to-pin routing |
+| Buffered Communication | UART RX ring buffer |
+| Dependency Management | CMake component dependencies |
+
+#### Build & Validation
+
+```bash
+source ~/esp/esp-idf/export.sh
+cd firmware/esp32
+idf.py set-target esp32s2
+idf.py build
+```
+
