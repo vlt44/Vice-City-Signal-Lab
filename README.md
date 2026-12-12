@@ -282,3 +282,44 @@ idf.py set-target esp32s2
 idf.py build
 ```
 
+### ESP32-S2 Diagnostic Responder
+
+**Purpose:** Establish a lightweight request-response protocol to validate
+bidirectional UART communication between the Flipper Zero and ESP32-S2
+before introducing authentication and network communication.
+
+#### Implementation
+
+- Continuous UART message reception and processing.
+- PING/PONG request-response protocol.
+- Byte-by-byte message parsing and framing.
+- Fixed-size buffers with bounds checking.
+- Fragmented and consecutive message handling.
+- Invalid character and oversized message rejection.
+- Error recovery and runtime diagnostic logging.
+
+#### Message Processing Configuration
+
+| Parameter | Configuration |
+| --- | --- |
+| Read Buffer | 128 bytes |
+| Message Buffer | 64 bytes |
+| Maximum Message Length | 63 characters |
+| Read Timeout | 100 ms |
+| Encoding | ASCII |
+| Message Framing | Newline-delimited (LF or CRLF) |
+| Request | `PING\r\n` |
+| Response | `PONG\r\n` |
+| Execution Model | Continuous processing loop |
+| Logging Interface | USB CDC |
+
+#### Validation Summary
+The ESP32-S2 UART driver and diagnostic responder have successfully
+compiled, validating source code compatibility, component dependencies,
+and build configuration.
+
+Runtime behavior, USB CDC logging, and physical UART communication
+remain pending hardware validation.
+
+The PING/PONG protocol establishes connectivity only and does not
+provide authentication or cryptographic verification.
